@@ -2,9 +2,10 @@
   "version": 1,
   "updated": "2026-12-01",
   "summary": {
-    "ru": "Android- и Kotlin Multiplatform-разработчик с бэкграундом сетевого инженера. Веду проект от первого коммита до подписанной сборки в магазине, пишу бэкенды на Python и сам держу инфраструктуру, с которой работают мои приложения.",
-    "en": "Android and Kotlin Multiplatform developer with a network engineering background. I take a project from the first commit to a signed store build, write backends in Python and run the infrastructure my apps talk to."
+    "ru": "Android- и Kotlin Multiplatform-разработчик уровня middle+, в мобильной разработке с 2022 года, сетевой инженер с 2018. Веду проект от первого коммита до подписанной сборки в магазине, пишу бэкенды на Python и сам держу инфраструктуру, с которой работают мои приложения. Открыт к проектной работе и частичной занятости, удалённо.",
+    "en": "Android and Kotlin Multiplatform developer, middle+, in mobile since 2022 and a network engineer since 2018. I take a project from the first commit to a signed store build, write backends in Python and run the infrastructure my apps talk to. Open to project work and part-time roles, remote."
   },
+  "pdf": "https://vasmarfas.com/cv/",
   "skills": [
     {
       "title": {
