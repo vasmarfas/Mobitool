@@ -21,7 +21,7 @@ on:
         type: boolean
         default: true
       build_macos:
-        description: 'macOS on Apple Silicon (DMG, notarized)'
+        description: 'macOS on Apple Silicon and Intel (DMG, notarized)'
         type: boolean
         default: true
       publish_mac_app_store:

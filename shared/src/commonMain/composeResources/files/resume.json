@@ -1,149 +1,344 @@
 {
   "version": 1,
-  "updated": "2026-10-20",
+  "updated": "2026-12-01",
   "summary": {
-    "en": "Android and Kotlin Multiplatform developer with a systems and network background. I take a project from the first commit to a signed store build, and I run the infrastructure it talks to.",
-    "ru": "Android и Kotlin Multiplatform разработчик с фоном системного и сетевого инженера. Веду проект от первого коммита до подписанной сборки в магазине и сам поддерживаю инфраструктуру, с которой он работает."
+    "ru": "Android- и Kotlin Multiplatform-разработчик с бэкграундом сетевого инженера. Веду проект от первого коммита до подписанной сборки в магазине, пишу бэкенды на Python и сам держу инфраструктуру, с которой работают мои приложения.",
+    "en": "Android and Kotlin Multiplatform developer with a network engineering background. I take a project from the first commit to a signed store build, write backends in Python and run the infrastructure my apps talk to."
   },
   "skills": [
     {
-      "title": { "en": "Mobile", "ru": "Мобильная разработка" },
-      "items": ["Kotlin", "Android SDK", "Jetpack Compose", "Compose Multiplatform", "Kotlin Multiplatform", "Coroutines / Flow", "Room", "Ktor", "Retrofit", "Koin", "Hilt", "Firebase", "Material 3", "Google Play Console", "App Store Connect", "RuStore", "Microsoft Store"]
+      "title": {
+        "ru": "Мобильная разработка",
+        "en": "Mobile"
+      },
+      "items": [
+        "Kotlin",
+        "Android SDK",
+        "Jetpack Compose",
+        "Kotlin Multiplatform",
+        "Compose Multiplatform",
+        "Coroutines / Flow",
+        "Hilt / Dagger",
+        "Room",
+        "WorkManager",
+        "Retrofit",
+        "Ktor",
+        "Koin",
+        "Firebase",
+        "Material 3"
+      ]
     },
     {
-      "title": { "en": "Backend and scripting", "ru": "Бэкенд и скрипты" },
-      "items": ["Python", "asyncio", "FastAPI", "aiogram", "SQLAlchemy", "PostgreSQL", "Java", "Spring", "REST / JSON", "Docker", "nginx", "Telegram Bot API"]
+      "title": {
+        "ru": "Бэкенд и скрипты",
+        "en": "Backend and scripting"
+      },
+      "items": [
+        "Python",
+        "asyncio",
+        "FastAPI",
+        "aiogram",
+        "SQLAlchemy",
+        "PostgreSQL",
+        "Java",
+        "Node.js",
+        "Docker",
+        "nginx",
+        "Telegram Bot API"
+      ]
     },
     {
-      "title": { "en": "Infrastructure", "ru": "Инфраструктура" },
-      "items": ["MikroTik RouterOS", "CAPsMAN", "WireGuard / VPN", "Firewall and routing", "Linux servers", "Proxmox VE", "Windows Server", "Home Assistant", "FreePBX / Asterisk", "GSM gateways (GoIP)", "Zabbix", "Graylog"]
+      "title": {
+        "ru": "Инфраструктура",
+        "en": "Infrastructure"
+      },
+      "items": [
+        "MikroTik RouterOS",
+        "CAPsMAN",
+        "WireGuard / IPsec",
+        "Linux servers",
+        "Proxmox VE",
+        "Windows Server",
+        "GitLab CE",
+        "Zabbix",
+        "Home Assistant",
+        "FreePBX / Asterisk",
+        "GSM gateways (GoIP)"
+      ]
     },
     {
-      "title": { "en": "Tooling and hardware", "ru": "Инструменты и железо" },
-      "items": ["Git", "GitHub Actions", "GitLab CI", "Gradle", "Fastlane", "Xcode", "Arduino / ESP8266", "3D printing", "Modbus", "BLE"]
+      "title": {
+        "ru": "Инструменты",
+        "en": "Tooling"
+      },
+      "items": [
+        "Git",
+        "Gradle",
+        "GitLab CI",
+        "GitHub Actions",
+        "Fastlane",
+        "Claude Code",
+        "Codex",
+        "MCP",
+        "Arduino / ESP32",
+        "Modbus",
+        "BLE"
+      ]
     }
   ],
   "experience": [
     {
-      "company": { "en": "IdeaPlatform", "ru": "IdeaPlatform" },
-      "role": { "en": "Middle Android developer", "ru": "Middle Android-разработчик" },
+      "company": {
+        "en": "Idea Platform",
+        "ru": "Idea Platform"
+      },
+      "role": {
+        "en": "Android Developer",
+        "ru": "Android-разработчик"
+      },
       "from": "2025-04",
       "to": null,
-            "location": { "en": "Remote", "ru": "Удалённо" },
-      "summary": {
-        "en": "Evolving the SDK base of the company's mobile application and building new apps for internal business tasks.",
-        "ru": "Доработка SDK-базы мобильного приложения компании и разработка новых приложений под задачи бизнеса."
-      },
-      "tags": ["Kotlin", "Android", "Jetpack Compose", "SDK"]
-    },
-    {
-      "company": { "en": "Dota Diviner", "ru": "Dota Diviner" },
-      "role": { "en": "Kotlin / Compose Multiplatform developer", "ru": "Kotlin / Compose Multiplatform разработчик" },
-      "from": "2025-01",
-      "to": "2025-02",
-      "url": "https://dotadiviner.com",
-      "summary": {
-        "en": "Rewrote the Dota Diviner client as a Kotlin Multiplatform app for Android, iOS, Windows, macOS, Linux and Web, published it to App Store, Google Play and Microsoft Store and set up CI/CD that builds and signs every platform.",
-        "ru": "Переписал клиент Dota Diviner на Kotlin Multiplatform под Android, iOS, Windows, macOS, Linux и Web, опубликовал в App Store, Google Play и Microsoft Store и настроил CI/CD, который собирает и подписывает все платформы."
+      "location": {
+        "en": "Remote",
+        "ru": "Удалённо"
       },
       "bullets": [
-        { "en": "Android: Jetpack Compose, Room, Koin, Firebase Analytics / Crashlytics / Cloud Messaging", "ru": "Android: Jetpack Compose, Room, Koin, Firebase Analytics / Crashlytics / Cloud Messaging" },
-        { "en": "iOS: Ktor client, Room, CrashKiOS. Desktop: Compose Desktop, SQLite. Web: Compose for Web (Wasm)", "ru": "iOS: Ktor client, Room, CrashKiOS. Десктоп: Compose Desktop, SQLite. Веб: Compose for Web (Wasm)" },
-        { "en": "Packaging and signing: AAB/APK, IPA, MSI/EXE/MSIX, DMG/PKG, DEB. GitLab CI runners on Windows and macOS", "ru": "Сборка и подпись: AAB/APK, IPA, MSI/EXE/MSIX, DMG/PKG, DEB. Раннеры GitLab CI на Windows и macOS" }
+        {
+          "en": "Build the company's shared Android SDK and the corporate apps on top of it: Kotlin, Jetpack Compose, Coroutines and Flow, Hilt, Room, WorkManager, Retrofit and OkHttp.",
+          "ru": "Развиваю общий Android SDK компании и корпоративные приложения на нём: Kotlin, Jetpack Compose, Coroutines и Flow, Hilt, Room, WorkManager, Retrofit и OkHttp."
+        },
+        {
+          "en": "Offline-first features: local storage on Room with schema migrations and background sync with the server within the background limits of recent Android versions.",
+          "ru": "Офлайн-режим: локальное хранение на Room с миграциями схемы и фоновая синхронизация с сервером с учётом ограничений фоновой работы в новых версиях Android."
+        },
+        {
+          "en": "Write server-side business logic of the platform in Java.",
+          "ru": "Пишу серверную бизнес-логику платформы на Java."
+        },
+        {
+          "en": "Release SDK versions as packages from CI, review code and take part in technical design.",
+          "ru": "Выпускаю версии SDK пакетами из CI, участвую в код-ревью и проработке технических решений."
+        }
       ],
-      "tags": ["Kotlin Multiplatform", "Compose Multiplatform", "Ktor", "Koin", "Room", "CI/CD"]
+      "tags": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Hilt",
+        "Room",
+        "WorkManager",
+        "SDK"
+      ]
     },
     {
-      "company": { "en": "Freelance", "ru": "Фриланс" },
-      "role": { "en": "Android developer", "ru": "Android-разработчик" },
-      "from": "2023-08",
-      "to": "2025-04",
-      "summary": {
-        "en": "Bug fixing, optimization and new features across a number of Android projects, from UI work to release automation.",
-        "ru": "Исправление ошибок, оптимизация и новые функции в ряде Android-проектов: от интерфейса до автоматизации релизов."
+      "company": {
+        "en": "Dota Diviner",
+        "ru": "Dota Diviner"
       },
-      "tags": ["Kotlin", "MVVM", "Retrofit", "Room", "Hilt", "Firebase"]
-    },
-    {
-      "company": { "en": "Dota Diviner", "ru": "Dota Diviner" },
-      "role": { "en": "Android developer", "ru": "Android-разработчик" },
-      "from": "2024-01",
-      "to": "2024-03",
-      "url": "https://dotadiviner.com",
-      "summary": {
-        "en": "Client-server Android companion app: Jetpack (ViewModel, LiveData, Navigation, Room), Retrofit/Moshi, charts, push notifications, Crashlytics and Analytics, In-App Review.",
-        "ru": "Клиент-серверное Android-приложение-компаньон: Jetpack (ViewModel, LiveData, Navigation, Room), Retrofit/Moshi, графики, push-уведомления, Crashlytics и Analytics, In-App Review."
+      "role": {
+        "en": "Lead Developer",
+        "ru": "Ведущий разработчик"
       },
-      "tags": ["Android", "Jetpack", "Retrofit", "FCM", "Crashlytics"]
-    },
-    {
-      "company": { "en": "Dota Diviner", "ru": "Dota Diviner" },
-      "role": { "en": "Python developer", "ru": "Python-разработчик" },
       "from": "2023-07",
-      "to": "2023-10",
+      "to": null,
       "url": "https://dotadiviner.com",
-      "summary": {
-        "en": "Telegram bot from scratch: aiogram, web parsing, payments, i18n, PostgreSQL with SQLAlchemy, matplotlib charts, and a FastAPI backend behind nginx for the mobile app.",
-        "ru": "Telegram-бот с нуля: aiogram, парсинг, платежи, i18n, PostgreSQL с SQLAlchemy, графики matplotlib и API на FastAPI за nginx для мобильного приложения."
-      },
-      "tags": ["Python", "aiogram", "FastAPI", "PostgreSQL", "SQLAlchemy"]
+      "bullets": [
+        {
+          "en": "Dota 2 draft analytics service. I own the whole technical side: architecture, the bot, the backend and clients for six platforms, infrastructure and releases.",
+          "ru": "Сервис аналитики драфтов Dota 2. Отвечаю за всю техническую часть: архитектуру, бота, бэкенд и клиенты под шесть платформ, инфраструктуру и релизы."
+        },
+        {
+          "en": "Built the @DotaDivinerBot Telegram bot from scratch in Python (aiogram): payments through YooMoney and crypto, localization, PostgreSQL with SQLAlchemy, matplotlib charts.",
+          "ru": "С нуля написал Telegram-бота @DotaDivinerBot на Python (aiogram): оплата через ЮMoney и криптовалюту, локализация, PostgreSQL и SQLAlchemy, графики на matplotlib."
+        },
+        {
+          "en": "FastAPI backend behind nginx with live match parsing and a neural-network model that predicts the outcome of a draft.",
+          "ru": "Бэкенд на FastAPI за nginx: разбор live-матчей и нейросеть, которая прогнозирует исход драфта."
+        },
+        {
+          "en": "Rewrote the client in Kotlin Multiplatform: one codebase for Android, iOS, Windows, macOS, Linux and the web, published in Google Play, App Store, Microsoft Store and RuStore, 1K+ installs on Google Play.",
+          "ru": "Переписал клиент на Kotlin Multiplatform: одна кодовая база для Android, iOS, Windows, macOS, Linux и веба, опубликован в Google Play, App Store, Microsoft Store и RuStore, больше 1 тысячи установок в Google Play."
+        },
+        {
+          "en": "GitLab CI on Windows and macOS runners builds and signs every platform: AAB, IPA, MSI/MSIX, DMG/PKG, DEB.",
+          "ru": "GitLab CI на раннерах Windows и macOS собирает и подписывает все платформы: AAB, IPA, MSI/MSIX, DMG/PKG, DEB."
+        }
+      ],
+      "tags": [
+        "Python",
+        "aiogram",
+        "FastAPI",
+        "PostgreSQL",
+        "Kotlin Multiplatform",
+        "CI/CD"
+      ]
     },
     {
-      "company": { "en": "Development company", "ru": "Девелоперская компания" },
-      "role": { "en": "Systems administrator, network engineer", "ru": "Системный администратор, сетевой инженер" },
+      "company": {
+        "en": "Freelance",
+        "ru": "Фриланс"
+      },
+      "role": {
+        "en": "Android / Kotlin Multiplatform Developer",
+        "ru": "Android / Kotlin Multiplatform-разработчик"
+      },
+      "from": "2023-08",
+      "to": null,
+      "bullets": [
+        {
+          "en": "Work on clients' Android apps: crash and bug fixes, performance, new screens and features, build and release setup.",
+          "ru": "Доработка Android-приложений заказчиков: исправление ошибок и падений, оптимизация, новые экраны и функции, настройка сборки и публикации."
+        },
+        {
+          "en": "My own apps end to end, from design to release in Google Play, App Store, Microsoft Store and RuStore and user support: Universal Ambient Light has 10K+ installs and 125 GitHub stars.",
+          "ru": "Свои приложения под ключ, от проектирования до публикации в Google Play, App Store, Microsoft Store и RuStore и поддержки пользователей: у Universal Ambient Light больше 10 тысяч установок и 125 звёзд на GitHub."
+        },
+        {
+          "en": "Kotlin Multiplatform and Compose Multiplatform: one codebase for Android, iOS, Windows, macOS, Linux and the web (Wasm).",
+          "ru": "Kotlin Multiplatform и Compose Multiplatform: одна кодовая база для Android, iOS, Windows, macOS, Linux и веба (Wasm)."
+        },
+        {
+          "en": "System APIs and hardware: MediaProjection, CameraX, Bluetooth LE, USB OTG, a native C/C++ module (NDK, CMake) for UVC cameras.",
+          "ru": "Системные API и железо: MediaProjection, CameraX, Bluetooth LE, USB OTG, нативный модуль на C/C++ (NDK, CMake) для UVC-камер."
+        },
+        {
+          "en": "Releases from CI: GitHub Actions and GitLab CI build and sign every platform and submit to the stores with release notes in two languages.",
+          "ru": "Релизы из CI: GitHub Actions и GitLab CI собирают и подписывают сборки под все платформы и отправляют их в магазины со списком изменений на двух языках."
+        },
+        {
+          "en": "Apps: NetworkHelm, Universal Ambient Light, Mobitool, Notivisor, ScreenVigil.",
+          "ru": "Приложения: NetworkHelm, Universal Ambient Light, Mobitool, Notivisor, ScreenVigil."
+        }
+      ],
+      "tags": [
+        "Kotlin",
+        "Android",
+        "Compose Multiplatform",
+        "CI/CD"
+      ]
+    },
+    {
+      "company": {
+        "en": "DK Osnova, property developer",
+        "ru": "ДК Основа, девелопер"
+      },
+      "role": {
+        "en": "Systems administrator, network engineer",
+        "ru": "Системный администратор, сетевой инженер"
+      },
       "from": "2024-01",
       "to": "2024-06",
-      "summary": {
-        "en": "1C:Enterprise administration, Windows and macOS workstations, remote access for distributed offices, MikroTik routers and Wi-Fi, digital signatures and banking clients, shared resources and access rights, hardware diagnostics and upgrades.",
-        "ru": "Администрирование 1С:Предприятие, рабочие станции на Windows и macOS, удалённый доступ для распределённых офисов, маршрутизаторы MikroTik и Wi-Fi, ЭЦП и банк-клиенты, сетевые ресурсы и права доступа, диагностика и модернизация оборудования."
-      },
-      "tags": ["MikroTik", "Windows", "1C", "Support"]
+      "bullets": [
+        {
+          "en": "1C:Enterprise 8.3 administration, Windows and macOS workstations, user support including remote.",
+          "ru": "Администрирование 1С:Предприятие 8.3, рабочие станции Windows и macOS, техподдержка пользователей, в том числе удалённо."
+        },
+        {
+          "en": "Remote access for distributed offices, MikroTik routers, switches and Wi-Fi.",
+          "ru": "Удалённый доступ для распределённых офисов, маршрутизаторы MikroTik, коммутаторы и Wi-Fi."
+        },
+        {
+          "en": "Digital signatures, certificates, banking clients, crypto tools and procurement platforms, shared folders and access rights, hardware diagnostics and upgrades.",
+          "ru": "ЭЦП, сертификаты, банк-клиенты, СКЗИ и торговые площадки, сетевые папки и права доступа, диагностика и модернизация оборудования."
+        }
+      ],
+      "tags": [
+        "MikroTik",
+        "Windows",
+        "1C",
+        "Support"
+      ]
     },
     {
-      "company": { "en": "Freelance", "ru": "Фриланс" },
-      "role": { "en": "Systems administrator, network engineer", "ru": "Системный администратор, сетевой инженер" },
+      "company": {
+        "en": "Freelance",
+        "ru": "Фриланс"
+      },
+      "role": {
+        "en": "Network engineer, systems administrator",
+        "ru": "Сетевой инженер, системный администратор"
+      },
       "from": "2018-01",
       "to": null,
-      "summary": {
-        "en": "MikroTik for every kind of task: CAPsMAN, seamless roaming, VPN, firewall, routing, tree and star topologies. Consumer and enterprise network gear, Windows/Linux/macOS installs and tuning, a Proxmox virtualization server with dozens of VMs, hardware selection, cellular signal boosters, Arduino (ESP8266) projects.",
-        "ru": "MikroTik под любые задачи: CAPsMAN, бесшовный роуминг, VPN, firewall, маршрутизация, топологии «дерево» и «звезда». Потребительское и профессиональное сетевое оборудование, установка и настройка Windows/Linux/macOS, сервер виртуализации Proxmox с десятками ВМ, подбор оборудования, усилители сотовой связи, проекты на Arduino (ESP8266)."
-      },
-      "tags": ["MikroTik", "Proxmox", "Linux", "Networks"]
+      "bullets": [
+        {
+          "en": "MikroTik for any task: CAPsMAN and seamless roaming, WireGuard and IPsec VPN, firewall, routing, tree and star topologies.",
+          "ru": "MikroTik под любые задачи: CAPsMAN и бесшовный роуминг, VPN на WireGuard и IPsec, firewall, маршрутизация, топологии \"дерево\" и \"звезда\"."
+        },
+        {
+          "en": "Outsourced IT for two dental clinics on three sites: network, FreePBX phone system, the clinic software server, remote support for staff.",
+          "ru": "Аутсорс IT двух стоматологических клиник на трёх точках: сеть, АТС FreePBX, сервер медицинской программы, удалённая поддержка персонала."
+        },
+        {
+          "en": "Proxmox virtualization servers with dozens of VMs, Windows, Linux and macOS setup and tuning, hardware selection, Arduino and ESP projects.",
+          "ru": "Серверы виртуализации на Proxmox с десятками ВМ, установка и настройка Windows, Linux и macOS, подбор оборудования, проекты на Arduino и ESP."
+        }
+      ],
+      "tags": [
+        "MikroTik",
+        "Proxmox",
+        "Linux",
+        "FreePBX"
+      ]
     }
   ],
   "education": [
     {
-      "institution": { "en": "National Research Nuclear University MEPhI", "ru": "НИЯУ МИФИ" },
-      "degree": { "en": "MSc, Software Engineering", "ru": "Магистр, Программная инженерия" },
+      "institution": {
+        "en": "National Research Nuclear University MEPhI, Moscow",
+        "ru": "НИЯУ МИФИ, Москва"
+      },
+      "degree": {
+        "en": "MSc in Software Engineering, with honours",
+        "ru": "Магистр, программная инженерия, красный диплом"
+      },
       "year": "2026",
-      "url": "https://mephi.ru",
-      "note": { "en": "Faculty of Cybernetics and Information Security", "ru": "Факультет кибернетики и информационной безопасности" }
-    },
-    {
-      "institution": { "en": "Russian State University of Justice", "ru": "Российский государственный университет правосудия" },
-      "degree": { "en": "Law", "ru": "Юриспруденция" },
-      "year": "2024"
+      "url": "https://mephi.ru"
     }
   ],
   "courses": [
     {
-      "institution": { "en": "MEPhI Mobile Development Lab & HEX.TEAM", "ru": "Лаборатория мобильной разработки НИЯУ МИФИ & HEX.TEAM" },
-      "degree": { "en": "Fundamentals of system-level Android development", "ru": "Основы системной Android-разработки" },
+      "institution": {
+        "en": "MEPhI Mobile Development Lab and HEX.TEAM",
+        "ru": "Лаборатория мобильной разработки НИЯУ МИФИ и HEX.TEAM"
+      },
+      "degree": {
+        "en": "System-level Android development",
+        "ru": "Основы системной Android-разработки"
+      },
       "year": "2025"
     },
     {
-      "institution": { "en": "Skillbox", "ru": "Skillbox" },
-      "degree": { "en": "Android developer", "ru": "Профессия Android-разработчик" },
+      "institution": {
+        "en": "Skillbox",
+        "ru": "Skillbox"
+      },
+      "degree": {
+        "en": "Android Developer",
+        "ru": "Профессия Android-разработчик"
+      },
       "year": "2024"
-    },
-    {
-      "institution": { "en": "Certificate", "ru": "Сертификат" },
-      "degree": { "en": "Kotlin", "ru": "Kotlin" },
-      "year": "2023"
     }
   ],
   "languages": [
-    { "name": { "en": "Russian", "ru": "Русский" }, "level": { "en": "native", "ru": "родной" } },
-    { "name": { "en": "English", "ru": "Английский" }, "level": { "en": "B2, upper-intermediate", "ru": "B2, средне-продвинутый" } }
+    {
+      "name": {
+        "en": "Russian",
+        "ru": "Русский"
+      },
+      "level": {
+        "en": "native",
+        "ru": "родной"
+      }
+    },
+    {
+      "name": {
+        "en": "English",
+        "ru": "Английский"
+      },
+      "level": {
+        "en": "B2, upper-intermediate",
+        "ru": "B2"
+      }
+    }
   ]
 }

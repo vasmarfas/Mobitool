@@ -148,7 +148,7 @@
       ],
       "year": "2026",
       "featured": true,
-      "stars": 5
+      "stars": 24
     },
     {
       "id": "notivisor",
@@ -190,7 +190,7 @@
       ],
       "year": "2026",
       "featured": true,
-      "stars": 7
+      "stars": 10
     },
     {
       "id": "universal-ambient-light",
@@ -201,8 +201,8 @@
         "ru": "Ambilight для Android TV и телефонов: Hyperion, WLED, Adalight."
       },
       "description": {
-        "en": "Ambilight comes built into a few TV models only, and Android TV boxes have nothing like it. The app captures the screen of a box or a phone and drives LED strips through Hyperion, WLED or an Arduino running Adalight: a foreground service with a quick-settings tile, a capture pipeline tuned for TV boxes and a ready Arduino sketch. It has 10K+ installs on Google Play and 90 stars on GitHub.",
-        "ru": "Фоновая подсветка Ambilight встроена только в отдельные телевизоры, у Android TV-приставок её нет. Приложение захватывает экран приставки или телефона и управляет светодиодной лентой через Hyperion, WLED или Arduino с Adalight: foreground-сервис с плиткой быстрых настроек, конвейер захвата под приставки и готовый скетч для Arduino. В Google Play больше 10 тысяч установок, на GitHub 90 звёзд."
+        "en": "Ambilight comes built into a few TV models only, and Android TV boxes have nothing like it. The app captures the screen of a box or a phone and drives LED strips through Hyperion, WLED or an Arduino running Adalight: a foreground service with a quick-settings tile, a capture pipeline tuned for TV boxes and a ready Arduino sketch. It has 10K+ installs on Google Play and 125 stars on GitHub.",
+        "ru": "Фоновая подсветка Ambilight встроена только в отдельные телевизоры, у Android TV-приставок её нет. Приложение захватывает экран приставки или телефона и управляет светодиодной лентой через Hyperion, WLED или Arduino с Adalight: foreground-сервис с плиткой быстрых настроек, конвейер захвата под приставки и готовый скетч для Arduino. В Google Play больше 10 тысяч установок, на GitHub 125 звёзд."
       },
       "tech": [
         "Kotlin",
@@ -236,7 +236,7 @@
       ],
       "year": "2024–2026",
       "featured": true,
-      "stars": 90,
+      "stars": 125,
       "downloads": "10K+"
     },
     {
@@ -339,7 +339,7 @@
       ],
       "year": "2026",
       "featured": true,
-      "stars": 4
+      "stars": 17
     },
     {
       "id": "screenvigil",
@@ -350,8 +350,8 @@
         "ru": "Автояркость по камере и пробуждение при приближении для планшетов без датчика света."
       },
       "description": {
-        "en": "An old tablet makes a good Home Assistant wall panel, but without a light sensor it glares at night and keeps the screen on for nobody. ScreenVigil uses the front camera to measure ambient light and notice a person approaching: it sets the brightness and wakes the screen only when someone is near. The Habr write-up about it got 71K views.",
-        "ru": "Старый планшет годится в настенную панель Home Assistant, но без датчика света ночью он слепит, а экран горит впустую. ScreenVigil измеряет освещённость фронтальной камерой и замечает приближение человека: подстраивает яркость и будит экран, только когда кто-то рядом. Статья о нём на Хабре набрала 71 тысячу просмотров."
+        "en": "An old tablet makes a good Home Assistant wall panel, but without a light sensor it glares at night and keeps the screen on for nobody. ScreenVigil uses the front camera to measure ambient light and notice a person approaching: it sets the brightness and wakes the screen only when someone is near. The Habr write-up about it got 72K views.",
+        "ru": "Старый планшет годится в настенную панель Home Assistant, но без датчика света ночью он слепит, а экран горит впустую. ScreenVigil измеряет освещённость фронтальной камерой и замечает приближение человека: подстраивает яркость и будит экран, только когда кто-то рядом. Статья о нём на Хабре набрала 72 тысячи просмотров."
       },
       "tech": [
         "Kotlin",
@@ -452,8 +452,8 @@
         "ru": "Аналитика драфтов Dota 2: KMP-приложение, Telegram-бот и бэкенд."
       },
       "description": {
-        "en": "Dota 2 players want to know how a draft plays out before the match starts. It began as a Telegram bot and is now a Python backend (aiogram, FastAPI, PostgreSQL) with live match parsing and ML predictions, plus a Kotlin Multiplatform client for Android, iOS, Windows, macOS, Linux and the browser. The app is published to Google Play, App Store, Microsoft Store and RuStore and has 1K+ installs on Google Play.",
-        "ru": "Игрокам Dota 2 важно понять расклад драфта ещё до начала матча. Всё началось с Telegram-бота, сейчас это бэкенд на Python (aiogram, FastAPI, PostgreSQL) с разбором live-матчей и ML-прогнозами и Kotlin Multiplatform-клиент для Android, iOS, Windows, macOS, Linux и браузера. Приложение опубликовано в Google Play, App Store, Microsoft Store и RuStore, в Google Play у него больше тысячи установок."
+        "en": "Since 2023 I have been the lead developer of this Dota 2 draft analytics service: players see how a draft plays out before the match starts and pay through YooMoney or crypto. It began as a Telegram bot and is now a Python backend (aiogram, FastAPI, PostgreSQL) with live match parsing and ML predictions, plus a Kotlin Multiplatform client for Android, iOS, Windows, macOS, Linux and the browser. The app is published to Google Play, App Store, Microsoft Store and RuStore and has 1K+ installs on Google Play.",
+        "ru": "С 2023 года я ведущий разработчик этого сервиса аналитики драфтов Dota 2: игроки видят расклад драфта ещё до начала матча и платят через ЮMoney или криптовалютой. Всё началось с Telegram-бота, сейчас это бэкенд на Python (aiogram, FastAPI, PostgreSQL) с разбором live-матчей и ML-прогнозами и Kotlin Multiplatform-клиент для Android, iOS, Windows, macOS, Linux и браузера. Приложение опубликовано в Google Play, App Store, Microsoft Store и RuStore, в Google Play у него больше тысячи установок."
       },
       "tech": [
         "Kotlin Multiplatform",
@@ -571,7 +571,7 @@
       },
       "url": "https://habr.com/ru/articles/1070708/",
       "date": "2026-08-15",
-      "views": "71K",
+      "views": "72K",
       "summary": {
         "en": "ScreenVigil: camera-based auto-brightness and wake-on-approach for tablets without a light sensor.",
         "ru": "ScreenVigil: автояркость по камере и пробуждение при приближении для планшетов без датчика света."
@@ -584,7 +584,7 @@
       },
       "url": "https://habr.com/ru/articles/1060646/",
       "date": "2026-07-19",
-      "views": "14K",
+      "views": "15K",
       "summary": {
         "en": "Reverse-engineering two UPS protocols and wiring them into Home Assistant over Modbus.",
         "ru": "Разбор двух протоколов ИБП и подключение их к Home Assistant по Modbus."
@@ -597,7 +597,7 @@
       },
       "url": "https://habr.com/ru/articles/991210/",
       "date": "2026-01-31",
-      "views": "13K",
+      "views": "14K",
       "summary": {
         "en": "Screen capture on TV boxes, LED protocols and the road to Google Play.",
         "ru": "Захват экрана на приставках, протоколы светодиодных контроллеров и путь до Google Play."
