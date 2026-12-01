@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Резюме Vasilii Marfin, PDF</title>
+    <meta name="description" content="Резюме в PDF: Android и Kotlin Multiplatform, Python-бэкенд, сети. Resume PDF: Android and Kotlin Multiplatform, Python backend.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #fff9ef;
+            --fg: #1d1b16;
+            --muted: #3a494d;
+            --accent: #006878;
+            --card: #f3ede4;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #15130e;
+                --fg: #e8e2d9;
+                --muted: #b9c9ce;
+                --accent: #00d9fa;
+                --card: #211f1a;
+            }
+        }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--fg);
+            font: 16px/1.5 Roboto, "Segoe UI", system-ui, sans-serif;
+            padding: 32px max(16px, env(safe-area-inset-left)) 48px max(16px, env(safe-area-inset-right));
+        }
+        main { max-width: 640px; margin: 0 auto; display: grid; gap: 24px; }
+        h1 { font-size: 24px; margin: 0; }
+        h2 { font-size: 15px; margin: 0 0 8px; color: var(--muted); font-weight: 500; }
+        ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+        a.file { display: block; padding: 14px 16px; border-radius: 12px; background: var(--card); color: var(--fg); text-decoration: none; }
+        a.file:hover, a.file:focus-visible { outline: 2px solid var(--accent); }
+        a.file span { display: block; color: var(--muted); font-size: 14px; }
+        .back { color: var(--accent); }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Резюме в PDF</h1>
+    <section>
+        <h2>На русском</h2>
+        <ul>
+            <li><a class="file" href="Vasilii_Marfin_Android_KMP_RU.pdf">Android и Kotlin Multiplatform<span>основное</span></a></li>
+            <li><a class="file" href="Vasilii_Marfin_Python_Backend_RU.pdf">Python-бэкенд и Telegram-боты</a></li>
+            <li><a class="file" href="Vasilii_Marfin_Networks_RU.pdf">Сети и системное администрирование</a></li>
+        </ul>
+    </section>
+    <section lang="en">
+        <h2>In English</h2>
+        <ul>
+            <li><a class="file" href="Vasilii_Marfin_Android_KMP_EN.pdf">Android and Kotlin Multiplatform<span>main</span></a></li>
+            <li><a class="file" href="Vasilii_Marfin_Python_Backend_EN.pdf">Python backend and Telegram bots</a></li>
+        </ul>
+    </section>
+    <a class="back" href="../">vasmarfas.com</a>
+</main>
+</body>
+</html>
