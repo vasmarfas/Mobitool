@@ -148,7 +148,7 @@
       ],
       "year": "2026",
       "featured": true,
-      "stars": 24
+      "stars": 31
     },
     {
       "id": "notivisor",
@@ -201,8 +201,8 @@
         "ru": "Ambilight для Android TV и телефонов: Hyperion, WLED, Adalight."
       },
       "description": {
-        "en": "Ambilight comes built into a few TV models only, and Android TV boxes have nothing like it. The app captures the screen of a box or a phone and drives LED strips through Hyperion, WLED or an Arduino running Adalight: a foreground service with a quick-settings tile, a capture pipeline tuned for TV boxes and a ready Arduino sketch. It has 10K+ installs on Google Play and 125 stars on GitHub.",
-        "ru": "Фоновая подсветка Ambilight встроена только в отдельные телевизоры, у Android TV-приставок её нет. Приложение захватывает экран приставки или телефона и управляет светодиодной лентой через Hyperion, WLED или Arduino с Adalight: foreground-сервис с плиткой быстрых настроек, конвейер захвата под приставки и готовый скетч для Arduino. В Google Play больше 10 тысяч установок, на GitHub 125 звёзд."
+        "en": "Ambilight comes built into a few TV models only, and Android TV boxes have nothing like it. The app captures the screen of a box or a phone and drives LED strips through Hyperion, WLED or an Arduino running Adalight: a foreground service with a quick-settings tile, a capture pipeline tuned for TV boxes and a ready Arduino sketch. It has 10K+ installs on Google Play and 129 stars on GitHub.",
+        "ru": "Фоновая подсветка Ambilight встроена только в отдельные телевизоры, у Android TV-приставок её нет. Приложение захватывает экран приставки или телефона и управляет светодиодной лентой через Hyperion, WLED или Arduino с Adalight: foreground-сервис с плиткой быстрых настроек, конвейер захвата под приставки и готовый скетч для Arduino. В Google Play больше 10 тысяч установок, на GitHub 129 звёзд."
       },
       "tech": [
         "Kotlin",
@@ -236,7 +236,7 @@
       ],
       "year": "2024–2026",
       "featured": true,
-      "stars": 125,
+      "stars": 129,
       "downloads": "10K+"
     },
     {
