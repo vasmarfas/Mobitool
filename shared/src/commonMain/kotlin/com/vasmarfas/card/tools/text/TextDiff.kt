@@ -22,11 +22,16 @@ data class DiffResult(
     val identical: Boolean get() = added == 0 && removed == 0 && changed == 0
 }
 
-data class DiffOptions(val ignoreCase: Boolean = false, val ignoreWhitespace: Boolean = false)
+data class DiffOptions(val ignoreCase: Boolean = false, val ignoreWhitespace: Boolean = false, val ignoreLineBreaks: Boolean = false)
 
 object TextDiff {
     private const val PAIRING_CELLS = 40_000
+    private const val SENTENCE_ENDS = ".!?;:"
+    private const val CLOSERS = ")]}\"'"
     private val whitespace = Regex("\\s+")
+    private val anySpace = Regex("[\\s\\u00a0\\u202f]+")
+    private val clauseNumber = Regex("(\\d+\\.)+|[IVXLC]+\\.")
+    private val leadingClauseNumber = Regex("^((\\d+\\.)+|[IVXLC]+\\.) ")
 
     fun lines(text: String): List<String> {
         if (text.isEmpty()) return emptyList()
@@ -34,9 +39,35 @@ object TextDiff {
         return if (text.endsWith('\n')) lines.dropLast(1) else lines
     }
 
+    // line breaks and tabs count as spaces and a sentence ends at . ! ? ; or : before a space, with the closing
+    // quotes and brackets after it. The cut depends on the words alone, so a PDF and the .docx it was made from
+    // split into the same sentences however their lines and paragraphs run. A clause number stays with its
+    // sentence and is left out of matching: Word keeps it in the list numbering, a PDF in the text
+    fun sentences(text: String): List<String> {
+        val flat = text.replace(anySpace, " ").trim()
+        val out = ArrayList<String>()
+        var start = 0
+        var k = 0
+        while (k < flat.length) {
+            if (flat[k] in SENTENCE_ENDS) {
+                var end = k + 1
+                while (end < flat.length && flat[end] in CLOSERS) end++
+                if ((end == flat.length || flat[end] == ' ') && !clauseNumber.matches(flat.substring(start, end))) {
+                    out += flat.substring(start, end)
+                    start = end + 1
+                }
+                k = end
+            } else {
+                k++
+            }
+        }
+        if (start < flat.length) out += flat.substring(start)
+        return out
+    }
+
     fun diff(old: String, new: String, options: DiffOptions = DiffOptions()): DiffResult {
-        val a = lines(old)
-        val b = lines(new)
+        val a = if (options.ignoreLineBreaks) sentences(old) else lines(old)
+        val b = if (options.ignoreLineBreaks) sentences(new) else lines(new)
         val ids = HashMap<String, Int>()
         val x = IntArray(a.size) { ids.getOrPut(normalize(a[it], options)) { ids.size } }
         val y = IntArray(b.size) { ids.getOrPut(normalize(b[it], options)) { ids.size } }
@@ -118,6 +149,7 @@ object TextDiff {
 
     private fun normalize(line: String, options: DiffOptions): String {
         var s = line
+        if (options.ignoreLineBreaks) s = s.replace(leadingClauseNumber, "")
         if (options.ignoreWhitespace) s = s.trim().replace(whitespace, " ")
         if (options.ignoreCase) s = s.lowercase()
         return s

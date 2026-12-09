@@ -2972,7 +2972,7 @@
     <string name="speaking_time_130_wpm">Время речи (130 слов/мин)</string>
     <string name="top_words">Частые слова</string>
     <string name="text_diff">Сравнение текстов</string>
-    <string name="text_diff_description">Построчное сравнение двух текстов. Добавленные строки подсвечены зелёным, удалённые красным, изменённые синим с выделением исправленных слов, вид в две колонки или в одну, результат копируется как patch.</string>
+    <string name="text_diff_description">Построчное сравнение двух текстов. Добавленные строки подсвечены зелёным, удалённые красным, изменённые синим с выделением исправленных слов, вид в две колонки или в одну, результат копируется как patch. Тексты можно загрузить из файлов: PDF, Word, OpenDocument, RTF, EPUB, FB2, таблиц, презентаций и картинок с текстом. Документы сравниваются по предложениям, как бы ни шли их строки.</string>
     <string name="original">Было</string>
     <string name="modified">Стало</string>
     <string name="similarity">Схожесть</string>
@@ -2981,6 +2981,8 @@
     <string name="differences">Отличия</string>
     <string name="changed_lines">Изменено строк</string>
     <string name="ignore_whitespace">Без учёта пробелов</string>
+    <string name="diff_ignore_line_breaks">Без учёта переносов строк</string>
+    <string name="diff_ignore_line_breaks_hint">Сравнение по предложениям без номеров пунктов, чтобы PDF совпадал со своим файлом Word. Включается само, когда загружен документ или картинка.</string>
     <string name="diff_collapse_unchanged">Сворачивать совпадающие строки</string>
     <string name="diff_side_by_side">Две колонки</string>
     <string name="diff_unified">Одна колонка</string>
@@ -2988,7 +2990,9 @@
     <string name="copy_as_patch">Копировать как patch</string>
     <string name="open_old_file">Файл «Было»</string>
     <string name="open_new_file">Файл «Стало»</string>
-    <string name="diff_file_too_large">Здесь сравниваются файлы до 512 кБ.</string>
+    <string name="diff_file_too_large">Слишком большой файл: здесь сравниваются файлы до 64 МБ и тексты до 512 000 символов.</string>
+    <string name="diff_no_text">В файле не нашлось текста.</string>
+    <string name="document_password">Документ защищён паролем.</string>
     <plurals name="diff_unchanged_lines">
         <item quantity="one">%1$d строка без изменений</item>
         <item quantity="few">%1$d строки без изменений</item>

@@ -365,6 +365,30 @@ class TextDiffTest {
     }
 
     @Test
+    fun sentencesDoNotDependOnLineBreaks() {
+        assertEquals(listOf("Banks (the Lender).", "Terms:", "\"one\";", "two"), TextDiff.sentences("Banks\n(the Lender).  Terms: \"one\";\ttwo"))
+        assertEquals(listOf("v1.2 at 10:30 and on."), TextDiff.sentences("v1.2 at 10:30\n\nand on."))
+        assertTrue(TextDiff.sentences(" \n ").isEmpty())
+    }
+
+    // the same contract as a .docx paragraph and as PDF lines that wrap and break the paragraph in three
+    @Test
+    fun ignoringLineBreaksMatchesReflowedText() {
+        val docx = "I. General\n\nThe Agreement consists of these Terms (the Terms) and the Rules. Terms not defined here follow the Rules.\n\nEnd"
+        val pdf = "I. General\nThe Agreement consists of these Terms (the\nTerms) and the Rules.\nTerms not defined here follow the\nRules.\nEnd"
+        assertTrue(TextDiff.diff(docx, pdf, DiffOptions(ignoreLineBreaks = true)).identical)
+        assertEquals(1, TextDiff.diff("One. Two.", "One.\nTwo, now.", DiffOptions(ignoreLineBreaks = true)).changed)
+    }
+
+    // Word keeps clause numbers in the list numbering, so they are missing from the .docx text
+    @Test
+    fun clauseNumbersStayWithTheirSentenceAndDoNotCount() {
+        assertEquals(listOf("4.1.1. Rate is 8 percent.", "II. Terms apply."), TextDiff.sentences("4.1.1.\nRate is 8 percent.\nII. Terms apply."))
+        assertTrue(TextDiff.diff("Rate is 8 percent. Terms apply.", "4.1.1. Rate is 8 percent.\n4.1.2. Terms apply.", DiffOptions(ignoreLineBreaks = true)).identical)
+        assertEquals(1, TextDiff.diff("It costs 15. Done.", "It costs 16. Done.", DiffOptions(ignoreLineBreaks = true)).changed)
+    }
+
+    @Test
     fun trailingNewlineAndCrLfDoNotCountAsChanges() {
         assertTrue(TextDiff.diff("a\r\nb\r\n", "a\nb").identical)
     }

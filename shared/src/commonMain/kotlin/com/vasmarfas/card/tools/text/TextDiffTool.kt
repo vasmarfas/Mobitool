@@ -43,25 +43,34 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.dp
-import com.vasmarfas.card.core.TextDecoding
+import com.vasmarfas.card.core.Ocr
+import com.vasmarfas.card.core.OcrException
 import com.vasmarfas.card.core.fmt
 import com.vasmarfas.card.core.pickFiles
 import com.vasmarfas.card.core.str
 import com.vasmarfas.card.resources.*
 import com.vasmarfas.card.tools.Tool
 import com.vasmarfas.card.tools.ToolCategory
+import com.vasmarfas.card.tools.documents.DocumentFormatException
+import com.vasmarfas.card.tools.documents.DocumentText
+import com.vasmarfas.card.tools.documents.OcrText
+import com.vasmarfas.card.tools.media.decodeImage
 import com.vasmarfas.card.ui.components.CopyIconButton
 import com.vasmarfas.card.ui.components.ErrorText
 import com.vasmarfas.card.ui.components.KeyValueRow
+import com.vasmarfas.card.ui.components.LoadingRow
 import com.vasmarfas.card.ui.components.ResultCard
 import com.vasmarfas.card.ui.components.SegmentedChoice
 import com.vasmarfas.card.ui.components.SwitchRow
 import com.vasmarfas.card.ui.components.ToolInputField
 import com.vasmarfas.card.ui.components.monoFamily
 import com.vasmarfas.card.ui.theme.LocalStatusColors
+import io.github.vinceglb.filekit.name
 import io.github.vinceglb.filekit.readBytes
 import io.github.vinceglb.filekit.size
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.pluralStringResource
 
@@ -69,12 +78,10 @@ private const val CONTEXT_LINES = 3
 private const val MAX_SHOWN_ROWS = 1500
 
 // both texts live in saved state, an Android bundle does not hold much more
-private const val MAX_FILE_BYTES = 512_000L
-
-private val textExtensions = setOf(
-    "txt", "md", "csv", "tsv", "json", "xml", "html", "htm", "css", "js", "ts", "kt", "kts", "java", "py", "c", "h", "cpp", "hpp", "cs",
-    "go", "rs", "swift", "rb", "php", "sh", "bat", "ps1", "yml", "yaml", "toml", "ini", "cfg", "conf", "log", "sql", "gradle", "properties", "srt", "tex",
-)
+private const val MAX_TEXT_CHARS = 512_000
+private const val MAX_FILE_BYTES = 64L * 1024 * 1024
+private const val OCR_SIDE = 4000
+private val PAGED_EXTENSIONS = setOf("pdf", "doc", "docx", "odt", "rtf", "epub", "fb2")
 
 val textDiffTool = Tool(
     id = "text-diff",
@@ -83,11 +90,21 @@ val textDiffTool = Tool(
     description = Res.string.text_diff_description,
     icon = Icons.Filled.Difference,
     keywords = listOf(
-        "diff", "compare", "difference", "patch", "git", "lcs", "similarity",
-        "сравнить", "сравнение", "разница", "отличия", "изменения", "схожесть",
+        "diff", "compare", "difference", "patch", "git", "lcs", "similarity", "pdf", "word", "docx",
+        "сравнить", "сравнение", "разница", "отличия", "изменения", "схожесть", "документы",
     ),
     expandable = true,
 ) { TextDiffScreen() }
+
+// a picture goes through OCR, any other file that DocumentText cannot read gives null. The flag is set when
+// pages wrap the lines, in a document or a picture, so the file is better compared by sentences
+private suspend fun fileText(bytes: ByteArray, name: String): Pair<String, Boolean>? {
+    withContext(Dispatchers.Default) { DocumentText.extract(bytes, name) }?.let {
+        return it to (name.substringAfterLast('.', "").lowercase() in PAGED_EXTENSIONS)
+    }
+    val image = decodeImage(bytes, OCR_SIDE) ?: return null
+    return OcrText.text(Ocr.recognize(image, emptySet()), joinLines = false) to true
+}
 
 private enum class DiffLayout { SIDE_BY_SIDE, UNIFIED }
 
@@ -114,21 +131,42 @@ private fun TextDiffScreen() {
     var layout by rememberSaveable { mutableStateOf(DiffLayout.SIDE_BY_SIDE) }
     var ignoreCase by rememberSaveable { mutableStateOf(false) }
     var ignoreWhitespace by rememberSaveable { mutableStateOf(false) }
+    var ignoreLineBreaks by rememberSaveable { mutableStateOf(false) }
     var collapse by rememberSaveable { mutableStateOf(true) }
     var fileError by remember { mutableStateOf<String?>(null) }
+    var reading by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
     fun open(into: (String) -> Unit) {
         scope.launch {
-            val file = runCatching { pickFiles(textExtensions) }.getOrNull()?.firstOrNull() ?: return@launch
+            val file = runCatching { pickFiles(emptySet()) }.getOrNull()?.firstOrNull() ?: return@launch
             fileError = null
             if (file.size() > MAX_FILE_BYTES) {
                 fileError = getString(Res.string.diff_file_too_large)
                 return@launch
             }
-            runCatching { TextDecoding.decode(file.readBytes()) }
-                .onSuccess(into)
-                .onFailure { fileError = it.message ?: it.toString() }
+            reading = true
+            runCatching { fileText(file.readBytes(), file.name) }
+                .onSuccess { loaded ->
+                    val text = loaded?.first
+                    when {
+                        text == null -> fileError = getString(Res.string.document_unsupported)
+                        text.isBlank() -> fileError = getString(Res.string.diff_no_text)
+                        text.length > MAX_TEXT_CHARS -> fileError = getString(Res.string.diff_file_too_large)
+                        else -> {
+                            into(text)
+                            if (loaded.second) ignoreLineBreaks = true
+                        }
+                    }
+                }
+                .onFailure {
+                    fileError = when (it) {
+                        is DocumentFormatException -> getString(it.reason)
+                        is OcrException -> getString(it.reason)
+                        else -> it.message ?: it.toString()
+                    }
+                }
+            reading = false
         }
     }
 
@@ -144,6 +182,7 @@ private fun TextDiffScreen() {
             Text(Res.string.open_new_file.str(), maxLines = 1)
         }
     }
+    if (reading) LoadingRow(Res.string.reading_document.str())
     fileError?.let { ErrorText(it) }
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         ToolInputField(
@@ -186,11 +225,17 @@ private fun TextDiffScreen() {
     }
     SwitchRow(Res.string.ignore_case.str(), ignoreCase, { ignoreCase = it })
     SwitchRow(Res.string.ignore_whitespace.str(), ignoreWhitespace, { ignoreWhitespace = it })
+    SwitchRow(
+        Res.string.diff_ignore_line_breaks.str(),
+        ignoreLineBreaks,
+        { ignoreLineBreaks = it },
+        description = Res.string.diff_ignore_line_breaks_hint.str(),
+    )
     SwitchRow(Res.string.diff_collapse_unchanged.str(), collapse, { collapse = it })
     if (left.isEmpty() && right.isEmpty()) return
 
-    val result = remember(left, right, ignoreCase, ignoreWhitespace) {
-        TextDiff.diff(left, right, DiffOptions(ignoreCase, ignoreWhitespace))
+    val result = remember(left, right, ignoreCase, ignoreWhitespace, ignoreLineBreaks) {
+        TextDiff.diff(left, right, DiffOptions(ignoreCase, ignoreWhitespace, ignoreLineBreaks))
     }
     val status = LocalStatusColors.current
     val palette = remember(status) { DiffPalette(status.good, status.bad, status.info) }

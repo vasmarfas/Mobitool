@@ -2916,7 +2916,7 @@
     <string name="speaking_time_130_wpm">Speaking time (130 wpm)</string>
     <string name="top_words">Top words</string>
     <string name="text_diff">Text diff</string>
-    <string name="text_diff_description">Two texts compared line by line. Added lines show in green, removed in red and changed in blue with the edited words marked, in two columns or one, and the result copies as a patch.</string>
+    <string name="text_diff_description">Two texts compared line by line. Added lines show in green, removed in red and changed in blue with the edited words marked, in two columns or one, and the result copies as a patch. Texts also load from files: PDF, Word, OpenDocument, RTF, EPUB, FB2, spreadsheets, slides and pictures with text. Documents compare sentence by sentence, however their lines wrap.</string>
     <string name="original">Before</string>
     <string name="modified">After</string>
     <string name="similarity">Similarity</string>
@@ -2925,6 +2925,8 @@
     <string name="differences">Differences</string>
     <string name="changed_lines">Changed lines</string>
     <string name="ignore_whitespace">Ignore whitespace</string>
+    <string name="diff_ignore_line_breaks">Ignore line breaks</string>
+    <string name="diff_ignore_line_breaks_hint">Compares sentence by sentence and skips clause numbers, so a PDF matches its Word file. Turns on by itself when a document or a picture is loaded.</string>
     <string name="diff_collapse_unchanged">Collapse unchanged lines</string>
     <string name="diff_side_by_side">Two columns</string>
     <string name="diff_unified">One column</string>
@@ -2932,7 +2934,9 @@
     <string name="copy_as_patch">Copy as patch</string>
     <string name="open_old_file">Old file</string>
     <string name="open_new_file">New file</string>
-    <string name="diff_file_too_large">Files up to 512 kB can be compared here.</string>
+    <string name="diff_file_too_large">Too large to compare here: files up to 64 MB and texts up to 512,000 characters.</string>
+    <string name="diff_no_text">No text found in the file.</string>
+    <string name="document_password">The document is password-protected.</string>
     <plurals name="diff_unchanged_lines">
         <item quantity="one">%1$d unchanged line</item>
         <item quantity="other">%1$d unchanged lines</item>

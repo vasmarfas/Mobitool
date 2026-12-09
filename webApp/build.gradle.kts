@@ -25,11 +25,11 @@ kotlin {
             implementation(libs.compose.runtime)
             implementation(libs.navigation.compose)
             implementation(libs.kotlinx.browser)
-            implementation(npm("mediabunny", libs.versions.mediabunny.get()))
-            implementation(npm("@mediabunny/mp3-encoder", libs.versions.mediabunny.get()))
-            implementation(npm("pdfjs-dist", libs.versions.pdfjs.get()))
-            implementation(npm("zxing-wasm", libs.versions.zxingWasm.get()))
-            implementation(npm("tesseract.js", libs.versions.tesseractJs.get()))
+            npm("mediabunny", libs.versions.mediabunny)
+            npm("@mediabunny/mp3-encoder", libs.versions.mediabunny)
+            npm("pdfjs-dist", libs.versions.pdfjs)
+            npm("zxing-wasm", libs.versions.zxingWasm)
+            npm("tesseract.js", libs.versions.tesseractJs)
         }
         wasmJsMain.get().resources.srcDir(layout.buildDirectory.dir("vendor"))
     }

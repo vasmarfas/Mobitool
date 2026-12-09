@@ -26,7 +26,7 @@ the OS provides them, and the catalogue shows which platforms each tool runs on.
 | Documents and PDF | PDF editor (editing the page's own text and pictures, signatures, forms, highlights, redaction, watermark, page numbers, password), document converter (DOCX, ODT, EPUB, FB2, HTML, Markdown, RTF), images to PDF, merging, page editing, PDF to images and text, removing a password, ZIP |
 | Time | stopwatch, timer with Pomodoro, chess clock, world clock, exact time over NTP, date and age calculators, event countdowns, calendar, sunrise and sunset, working hours, Unix time |
 | Everyday | dice, decision wheel, team splitter, tally counter, notepad, number checker (cards, IBAN, INN, SNILS, OGRN, bank accounts, IMEI, ISBN, EAN, VIN) |
-| Text | counters, case, diff, find and replace, transliteration, keyboard layout, cleanup, mojibake fixer, line tools, lorem ipsum, Morse, phonetic alphabet, ciphers, Unicode, ASCII |
+| Text | counters, case, text and document diff, find and replace, transliteration, keyboard layout, cleanup, mojibake fixer, line tools, lorem ipsum, Morse, phonetic alphabet, ciphers, Unicode, ASCII |
 | Sport and health | workout timer and builder, breathing exercise, BMI, body metrics, calorie burn, pace, water, macros, sleep, heart-rate zones, one-rep max, blood pressure, caffeine, blood alcohol, VO2 max, HbA1c, reaction time |
 | Sound | sound meter, tone and noise generators, metronome, spectrum analyzer, tuner |
 | Color and design | QR and barcodes, color codes and palettes, a palette from a photo with an eyedropper, gradients, contrast, Material 3 scheme, typography, CSS units, aspect ratio, paper sizes |
@@ -43,7 +43,7 @@ so the site and installed apps pick up changes without a release.
 
 ## Stack
 
-Kotlin 2.4, Compose Multiplatform 1.13 (alpha), Material 3 Expressive (`MaterialExpressiveTheme`,
+Kotlin 2.5, Compose Multiplatform 1.13, Material 3 Expressive (`MaterialExpressiveTheme`,
 `MotionScheme`, `WideNavigationRail`, `ShortNavigationBar`, wavy indicators), navigation-compose
 bound to browser history, Ktor 3, kotlinx-serialization, kotlinx-datetime, material-kolor (scheme
 from a seed colour, dynamic colours on Android 12+), qrose (QR and barcodes). The web target is

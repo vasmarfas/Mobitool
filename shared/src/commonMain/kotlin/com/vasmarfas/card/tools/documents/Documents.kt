@@ -69,7 +69,7 @@ object Documents {
         }
     }
 
-    private inline fun <T> guarded(block: () -> T): T = try {
+    internal inline fun <T> guarded(block: () -> T): T = try {
         block()
     } catch (e: DocumentFormatException) {
         throw e
@@ -131,7 +131,7 @@ object Documents {
         return true
     }
 
-    private fun looksBinary(bytes: ByteArray): Boolean {
+    internal fun looksBinary(bytes: ByteArray): Boolean {
         val b0 = bytes[0].toInt() and 0xFF
         val b1 = if (bytes.size > 1) bytes[1].toInt() and 0xFF else -1
         if ((b0 == 0xFF && b1 == 0xFE) || (b0 == 0xFE && b1 == 0xFF)) return false
