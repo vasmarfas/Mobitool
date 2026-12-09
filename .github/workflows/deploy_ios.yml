@@ -48,7 +48,8 @@ env:
 jobs:
   build:
     name: Build and upload IPA
-    runs-on: macos-latest
+    # App Store Connect requires the iOS 27 SDK from April 2027 (ITMS-90725), macos-latest still has Xcode 26
+    runs-on: xcode-27
     outputs:
       uploaded: ${{ steps.upload.outputs.uploaded }}
     steps:
