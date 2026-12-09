@@ -24,12 +24,15 @@ SHOWN = 15
 APP_NODES = """() => {
     const root = [...document.querySelectorAll('*')].map(e => e.shadowRoot && e.shadowRoot.getElementById('cmp_a11y_root')).find(Boolean);
     if (!root) return [];
-    return [...root.querySelectorAll('div')].map(e => ({
-        text: [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(''),
-        label: e.getAttribute('aria-label') || '',
-        role: e.getAttribute('role') || '',
-        box: ['left', 'top', 'width', 'height'].map(k => parseFloat(e.style[k])),
-    })).filter(n => (n.text.trim() || n.label.trim()) && n.box[2] > 0 && n.box[3] > 0);
+    return [...root.querySelectorAll('div')].map(e => {
+        const r = e.getBoundingClientRect();
+        return {
+            text: [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(''),
+            label: e.getAttribute('aria-label') || '',
+            role: e.getAttribute('role') || '',
+            box: [r.x, r.y, r.width, r.height],
+        };
+    }).filter(n => (n.text.trim() || n.label.trim()) && n.box[2] > 0 && n.box[3] > 0);
 }"""
 
 COPY_NODES = """() => {
