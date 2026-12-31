@@ -231,6 +231,7 @@ private fun ColorPicker(parsed: Rgba, onInput: (String) -> Unit) {
         KeyValueRow("CMYK", ColorMath.cmykString(color))
         KeyValueRow("Compose", color.composeLiteral)
         KeyValueRow(Res.string.android_aarrggbb.str(), color.androidHex)
+        MaterialSeedButton(color)
         KeyValueRow(
             Res.string.css_name.str(),
             if (exact) name else "$name (${Res.string.nearest.str()})",

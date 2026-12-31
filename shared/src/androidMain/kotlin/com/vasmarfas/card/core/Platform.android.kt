@@ -8,6 +8,9 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import java.security.SecureRandom
 import java.util.Locale
@@ -54,7 +57,24 @@ actual fun setWindowTitle(title: String) = Unit
 actual fun platformDynamicColorScheme(dark: Boolean): ColorScheme? {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
     val context = LocalContext.current
-    return if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+    return remember(context, LocalConfiguration.current, dark) {
+        if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+    }
+}
+
+@SuppressLint("DiscouragedApi")
+@Composable
+actual fun platformSystemColors(names: List<String>): Map<String, Color> {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return emptyMap()
+    val context = LocalContext.current
+    return remember(context, LocalConfiguration.current, names) {
+        buildMap {
+            for (name in names) {
+                val id = context.resources.getIdentifier(name, "color", "android")
+                if (id != 0) put(name, Color(context.getColor(id)))
+            }
+        }
+    }
 }
 
 actual fun supportsDynamicColor(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S

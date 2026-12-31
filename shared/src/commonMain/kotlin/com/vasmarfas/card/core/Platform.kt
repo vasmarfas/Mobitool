@@ -2,6 +2,7 @@ package com.vasmarfas.card.core
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import com.vasmarfas.card.resources.*
 import org.jetbrains.compose.resources.StringResource
 
@@ -47,6 +48,9 @@ expect fun listenForFindShortcut(open: () -> Boolean)
 
 @Composable
 expect fun platformDynamicColorScheme(dark: Boolean): ColorScheme?
+
+@Composable
+expect fun platformSystemColors(names: List<String>): Map<String, Color>
 
 expect fun supportsDynamicColor(): Boolean
 

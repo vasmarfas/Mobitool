@@ -24,6 +24,8 @@ class ColorMathTest {
         assertEquals(Rgba(102, 51, 153), ColorMath.parse("RebeccaPurple"))
         assertNull(ColorMath.parse("#GG0000"))
         assertNull(ColorMath.parse("rgb(300, 0, 0)"))
+        assertNull(ColorMath.parse("hsl(1e309, 50%, 50%)"))
+        assertNull(ColorMath.parse("hsv(-1e309, 50%, 50%)"))
         assertEquals(148, CssColors.entries.size)
     }
 

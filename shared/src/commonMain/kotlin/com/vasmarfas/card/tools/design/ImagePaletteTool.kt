@@ -122,6 +122,7 @@ private fun ImagePaletteScreen() {
                     openTool("color-converter")
                 },
             ) { Text(Res.string.open_in_color_tool.str()) }
+            MaterialSeedButton(picked)
         }
     }
     ToolSection(Res.string.number_of_colours.str()) {

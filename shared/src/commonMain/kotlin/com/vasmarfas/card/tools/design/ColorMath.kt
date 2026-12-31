@@ -62,7 +62,7 @@ object ColorMath {
         }
     }
 
-    private fun number(s: String): Double? = s.removeSuffix("%").removeSuffix("deg").toDoubleOrNull()
+    private fun number(s: String): Double? = s.removeSuffix("%").removeSuffix("deg").toDoubleOrNull()?.takeIf { it.isFinite() }
 
     private fun channel(s: String): Int? {
         val n = number(s) ?: return null

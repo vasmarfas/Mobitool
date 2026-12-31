@@ -29,7 +29,7 @@ the OS provides them, and the catalogue shows which platforms each tool runs on.
 | Text | counters, case, text and document diff, find and replace, transliteration, keyboard layout, cleanup, mojibake fixer, line tools, lorem ipsum, Morse, phonetic alphabet, ciphers, Unicode, ASCII |
 | Sport and health | workout timer and builder, breathing exercise, BMI, body metrics, calorie burn, pace, water, macros, sleep, heart-rate zones, one-rep max, blood pressure, caffeine, blood alcohol, VO2 max, HbA1c, reaction time |
 | Sound | sound meter, tone and noise generators, metronome, spectrum analyzer, tuner |
-| Color and design | QR and barcodes, color codes and palettes, a palette from a photo with an eyedropper, gradients, contrast, Material 3 scheme, typography, CSS units, aspect ratio, paper sizes |
+| Color and design | QR and barcodes, color codes and palettes, a palette from a photo with an eyedropper, gradients, contrast, Material 3 schemes from a color or the Android 12+ system palette, typography, CSS units, aspect ratio, paper sizes |
 | Security | password generator and strength, breach check (HIBP k-anonymity), TOTP, random data, checksum comparison |
 | Device | device info, screen test, battery, display, touch and keyboard testers, screen light and torch, vibration, benchmarks, stress test, clipboard |
 | Developer | JSON, Base64, hashes and HMAC, UUID, programmer calculator, floating-point inspector, regex tester and builder, URL and punycode, JWT, Markdown, CSV, cron, HTTP codes, escaping, chmod, semver, MIME |
@@ -40,6 +40,13 @@ the OS provides them, and the catalogue shows which platforms each tool runs on.
 Texts come in Russian and English and switch instantly. The profile content is data rather than code:
 `profile.json` and `resume.json` ship inside the app and are refreshed from the network at startup,
 so the site and installed apps pick up changes without a release.
+
+In the [Material 3 scheme tool](https://vasmarfas.com/#tools/material-scheme), tap a swatch to copy its HEX
+or hold it to inspect the color and use it as a new seed. On Android 12+, Device shows both themes and
+65 system shades. Each role uses its Android resource when available and falls back to the dynamic
+Compose scheme. Select Compose to see the differences. To compare the colors on a computer, export both themes to `colors.json` and open
+the file in the JSON tab. The ZIP includes Kotlin, CSS, JSON, Android XML, a HEX list, an SVG swatch
+sheet and, when available, the tonal palettes in `tones.txt`.
 
 ## Stack
 

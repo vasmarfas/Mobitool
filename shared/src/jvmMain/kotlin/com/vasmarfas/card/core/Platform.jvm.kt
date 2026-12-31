@@ -3,6 +3,7 @@ package com.vasmarfas.card.core
 import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.graphics.Color
 import java.awt.Desktop
 import java.net.URI
 import java.security.SecureRandom
@@ -49,6 +50,9 @@ actual fun setWindowTitle(title: String) {
 
 @Composable
 actual fun platformDynamicColorScheme(dark: Boolean): ColorScheme? = null
+
+@Composable
+actual fun platformSystemColors(names: List<String>): Map<String, Color> = emptyMap()
 
 actual fun supportsDynamicColor(): Boolean = false
 

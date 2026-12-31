@@ -2,7 +2,7 @@ package com.vasmarfas.card.tools.design
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,7 +30,10 @@ fun Rgba.toColor(): Color = Color(r / 255f, g / 255f, b / 255f, a / 255f)
 
 fun Color.toRgba(): Rgba = Rgba((red * 255).toInt(), (green * 255).toInt(), (blue * 255).toInt(), (alpha * 255).toInt())
 
-fun Rgba.readableOn(): Color = if (Wcag.relativeLuminance(this) > 0.4) Color.Black else Color.White
+fun Rgba.readableOn(): Color {
+    val luminance = Wcag.relativeLuminance(this) + 0.05
+    return if (luminance / 0.05 >= 1.05 / luminance) Color.Black else Color.White
+}
 
 fun DrawScope.drawCheckerboard() {
     val cell = 6.dp.toPx()
@@ -60,13 +63,15 @@ fun ColorSwatch(
     caption: String? = null,
     height: Dp = 64.dp,
     onClick: (() -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null,
+    textColor: Color = color.readableOn(),
 ) {
     Box(
         modifier = modifier
             .height(height)
             .clip(RoundedCornerShape(12.dp))
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
+            .then(if (onClick != null) Modifier.combinedClickable(onClick = onClick, onLongClick = onLongClick) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
         Canvas(Modifier.matchParentSize()) {
@@ -77,7 +82,7 @@ fun ColorSwatch(
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelMedium,
-                color = color.readableOn(),
+                color = textColor,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
                 autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = MaterialTheme.typography.labelMedium.fontSize),
@@ -86,7 +91,7 @@ fun ColorSwatch(
                 Text(
                     text = caption,
                     style = MaterialTheme.typography.labelSmall.copy(fontFamily = monoFamily()),
-                    color = color.readableOn(),
+                    color = textColor,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     autoSize = TextAutoSize.StepBased(minFontSize = 7.sp, maxFontSize = MaterialTheme.typography.labelSmall.fontSize),
